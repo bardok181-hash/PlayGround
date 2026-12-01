@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -89,14 +89,14 @@
           <div class="island-selection" id="islandSelection">
             <div class="card-art" id="cardArt">🌺 🐚 🌺</div><h2 id="cardTitle">The Conch Keeper</h2><p id="cardText">Choose an island. Conches earn coins; survive to earn points, unlock shores, and buy harder difficulties.</p>
             <div class="island-options" id="islandOptions" aria-label="Choose an island">
-              <button class="island-option selected" data-island="0"><span class="island-icon">🌲</span><strong>Emerald Grove</strong><small>Open now</small></button>
-              <button class="island-option" data-island="1" disabled><span class="island-icon">🍃</span><strong>Mosswood Isle</strong><small>Needs 2 points</small></button>
-              <button class="island-option" data-island="2" disabled><span class="island-icon">🌿</span><strong>Wildwood Reach</strong><small>Needs 5 points</small></button>
-              <button class="island-option" data-island="3" disabled><span class="island-icon">🐉</span><strong>Dragonwood Grove</strong><small>Needs 8 points</small></button>
-              <button class="island-option" data-island="4" disabled><span class="island-icon">🔥</span><strong>Emberwood</strong><small>Needs 12 points</small></button>
-              <button class="island-option" data-island="5" disabled><span class="island-icon">🪨</span><strong>Mossreach</strong><small>Needs 17 points</small></button>
-              <button class="island-option" data-island="6" disabled><span class="island-icon">🌳</span><strong>Ancient Grove</strong><small>Needs 23 points</small></button>
-              <button class="island-option" data-island="7" disabled><span class="island-icon">🌫️</span><strong>Whispering Canopy</strong><small>Needs 30 points</small></button>
+              <button class="island-option selected" data-island="0"><span class="island-icon">🌲</span><strong>Arboleda Esmeralda</strong><small>Disponible</small></button>
+              <button class="island-option" data-island="1" disabled><span class="island-icon">🍃</span><strong>Bosque Musgoso</strong><small>Necesita 2 puntos</small></button>
+              <button class="island-option" data-island="2" disabled><span class="island-icon">🌿</span><strong>Extremo Salvaje</strong><small>Necesita 5 puntos</small></button>
+              <button class="island-option" data-island="3" disabled><span class="island-icon">🐉</span><strong>Arboleda del Dragón</strong><small>Necesita 8 puntos</small></button>
+              <button class="island-option" data-island="4" disabled><span class="island-icon">🔥</span><strong>Bosque de las Brasas</strong><small>Necesita 12 puntos</small></button>
+              <button class="island-option" data-island="5" disabled><span class="island-icon">🪨</span><strong>Monte Musgoso</strong><small>Necesita 17 puntos</small></button>
+              <button class="island-option" data-island="6" disabled><span class="island-icon">🌳</span><strong>Arboleda Ancestral</strong><small>Necesita 23 puntos</small></button>
+              <button class="island-option" data-island="7" disabled><span class="island-icon">🌫️</span><strong>Dosel Susurrante</strong><small>Necesita 30 puntos</small></button>
             </div>
             <label class="difficulty-picker" for="difficultySelect"><span>Dificultad de esta isla</span><select id="difficultySelect"><option value="0">Normal</option><option value="1">Difícil</option><option value="2">Pesadilla</option></select></label>
             <button type="button" class="forge-entry" id="openWorkshop">🛠️ Taller de forja y tienda</button>
@@ -140,7 +140,7 @@
   const canvas = document.getElementById('game'), ctx = canvas.getContext('2d');
   const coinsEl=document.getElementById('coins'),pointsEl=document.getElementById('points'),heartsEl=document.getElementById('hearts'),shopCoinsEl=document.getElementById('shopCoins');
   const weaponButtons=[...document.querySelectorAll('.weapon-buy')],attackBtn=document.getElementById('attack');
-  const weaponData={sling:{name:'Coconut sling',icon:'🥥',cost:0,range:75,damage:1,arc:.72},trident:{name:'Coral trident',icon:'🔱',cost:120,range:105,damage:2,arc:.48},boomerang:{name:'Shell boomerang',icon:'🪃',cost:240,range:135,damage:2,arc:Math.PI}};
+  const weaponData={sling:{name:'Tirador de semillas',icon:'🌰',cost:0,range:75,damage:1,arc:.72},trident:{name:'Tridente del bosque',icon:'🔱',cost:120,range:105,damage:2,arc:.48},boomerang:{name:'Búmeran de corteza',icon:'🪃',cost:240,range:135,damage:2,arc:Math.PI}};
   const overlay = document.getElementById('overlay'), titleEl = document.getElementById('cardTitle'), textEl = document.getElementById('cardText'), artEl = document.getElementById('cardArt'), playBtn = document.getElementById('play');
   const introScreen=document.getElementById('introScreen'),continueIntro=document.getElementById('continueIntro');
   const messageEl = document.getElementById('message');
@@ -154,14 +154,14 @@
   const difficultyKey='monsoon-isle-difficulties',difficultyUnlockKey='monsoon-isle-difficulty-unlocks',islandUnlockKey='monsoon-isle-island-unlocks';let islandDifficulties=[0,0,0,0,0,0,0,0];try{const saved=JSON.parse(localStorage.getItem(difficultyKey)||'null');if(Array.isArray(saved))islandDifficulties=islandDifficulties.map((_,i)=>Number.isInteger(saved[i])&&saved[i]>=0&&saved[i]<=2?saved[i]:0);}catch(_){}
   const W=960,H=640, keys={}, touch={up:false,down:false,left:false,right:false};
   const stages=[
-    {name:'Emerald Grove',icon:'🌲',horizontal:true,corruption:0,palette:{sea:['#2c9b75','#16765f','#105846'],surf:'#cae0a2',sand:'#aeb86f',grass:'#4b9b56',clearing:'#63a85c',inner:'#72b866'},shells:[[259,239],[694,218],[761,393],[493,455],[244,427]],crabs:[[388,306],[595,371],[674,477]]},
-    {name:'Mosswood Isle',icon:'🍃',horizontal:true,corruption:.5,palette:{sea:['#267c62','#1a5d50','#12483f'],surf:'#a8c38a',sand:'#8f9863',grass:'#36744a',clearing:'#478357',inner:'#559261'},shells:[[197,315],[365,224],[719,280],[703,438],[395,473]],crabs:[[319,355],[584,289],[626,447]]},
-    {name:'Wildwood Reach',icon:'🌿',horizontal:true,corruption:.75,palette:{sea:['#245b50','#174d48','#0d3938'],surf:'#91a66f',sand:'#7d8050',grass:'#355d3b',clearing:'#466c43',inner:'#557b4c'},shells:[[297,209],[652,238],[790,354],[572,454],[210,408]],crabs:[[409,271],[551,391],[699,450]]},
-    {name:'Dragonwood Grove',icon:'🐉',horizontal:true,corruption:1,palette:{sea:['#4a3a2d','#30251e','#1f1916'],surf:'#a56f4e',sand:'#82604b',grass:'#5a3d32',clearing:'#704732',inner:'#81543a'},shells:[[240,230],[390,205],[690,228],[760,390],[500,470],[210,430]],crabs:[]},
-    {name:'Emberwood',icon:'🔥',horizontal:true,corruption:.65,palette:{sea:['#6a482f','#4a3328','#30231d'],surf:'#bd8050',sand:'#9b7350',grass:'#66563a',clearing:'#79623a',inner:'#8c703f'},shells:[[220,252],[382,198],[665,214],[784,348],[610,470],[310,438]],crabs:[[460,300],[680,398],[548,455]]},
-    {name:'Mossreach',icon:'🪨',horizontal:true,corruption:.8,palette:{sea:['#35584b','#29483f','#1d352f'],surf:'#98a77a',sand:'#7e8065',grass:'#486348',clearing:'#587351',inner:'#66805a'},shells:[[254,210],[430,246],[706,205],[752,421],[527,469],[218,402]],crabs:[[346,338],[570,310],[652,447]]},
-    {name:'Ancient Grove',icon:'🌳',horizontal:true,corruption:.9,palette:{sea:['#2f5040','#203e35','#152e28'],surf:'#7f9b72',sand:'#777957',grass:'#38583a',clearing:'#496947',inner:'#587651'},shells:[[208,304],[338,204],[572,220],[760,315],[696,456],[401,470],[245,416]],crabs:[[420,328],[610,375],[535,448]]},
-    {name:'Whispering Canopy',icon:'🌫️',horizontal:true,corruption:1,palette:{sea:['#263f4d','#1b3041','#122638'],surf:'#7e96a1',sand:'#72828a',grass:'#425d55',clearing:'#506962',inner:'#60766d'},shells:[[226,224],[392,208],[630,236],[774,356],[675,452],[474,480],[212,410],[532,334]],crabs:[[330,350],[580,290],[704,428]]}
+    {name:'Arboleda Esmeralda',icon:'🌲',horizontal:true,corruption:0,palette:{sea:['#2c9b75','#16765f','#105846'],surf:'#cae0a2',sand:'#aeb86f',grass:'#4b9b56',clearing:'#63a85c',inner:'#72b866'},shells:[[259,239],[694,218],[761,393],[493,455],[244,427]],crabs:[[388,306],[595,371],[674,477]]},
+    {name:'Bosque Musgoso',icon:'🍃',horizontal:true,corruption:.5,palette:{sea:['#267c62','#1a5d50','#12483f'],surf:'#a8c38a',sand:'#8f9863',grass:'#36744a',clearing:'#478357',inner:'#559261'},shells:[[197,315],[365,224],[719,280],[703,438],[395,473]],crabs:[[319,355],[584,289],[626,447]]},
+    {name:'Extremo Salvaje',icon:'🌿',horizontal:true,corruption:.75,palette:{sea:['#245b50','#174d48','#0d3938'],surf:'#91a66f',sand:'#7d8050',grass:'#355d3b',clearing:'#466c43',inner:'#557b4c'},shells:[[297,209],[652,238],[790,354],[572,454],[210,408]],crabs:[[409,271],[551,391],[699,450]]},
+    {name:'Arboleda del Dragón',icon:'🐉',horizontal:true,corruption:1,palette:{sea:['#4a3a2d','#30251e','#1f1916'],surf:'#a56f4e',sand:'#82604b',grass:'#5a3d32',clearing:'#704732',inner:'#81543a'},shells:[[240,230],[390,205],[690,228],[760,390],[500,470],[210,430]],crabs:[]},
+    {name:'Bosque de las Brasas',icon:'🔥',horizontal:true,corruption:.65,palette:{sea:['#6a482f','#4a3328','#30231d'],surf:'#bd8050',sand:'#9b7350',grass:'#66563a',clearing:'#79623a',inner:'#8c703f'},shells:[[220,252],[382,198],[665,214],[784,348],[610,470],[310,438]],crabs:[[460,300],[680,398],[548,455]]},
+    {name:'Monte Musgoso',icon:'🪨',horizontal:true,corruption:.8,palette:{sea:['#35584b','#29483f','#1d352f'],surf:'#98a77a',sand:'#7e8065',grass:'#486348',clearing:'#587351',inner:'#66805a'},shells:[[254,210],[430,246],[706,205],[752,421],[527,469],[218,402]],crabs:[[346,338],[570,310],[652,447]]},
+    {name:'Arboleda Ancestral',icon:'🌳',horizontal:true,corruption:.9,palette:{sea:['#2f5040','#203e35','#152e28'],surf:'#7f9b72',sand:'#777957',grass:'#38583a',clearing:'#496947',inner:'#587651'},shells:[[208,304],[338,204],[572,220],[760,315],[696,456],[401,470],[245,416]],crabs:[[420,328],[610,375],[535,448]]},
+    {name:'Dosel Susurrante',icon:'🌫️',horizontal:true,corruption:1,palette:{sea:['#263f4d','#1b3041','#122638'],surf:'#7e96a1',sand:'#72828a',grass:'#425d55',clearing:'#506962',inner:'#60766d'},shells:[[226,224],[392,208],[630,236],[774,356],[675,452],[474,480],[212,410],[532,334]],crabs:[[330,350],[580,290],[704,428]]}
   ];
   const shrinePoint=()=>stages[currentStage].horizontal?[830,320]:[480,136];
   const pointsKey='monsoon-isle-points',coinsKey='monsoon-isle-coins',weaponKey='monsoon-isle-weapon',ownedWeaponsKey='monsoon-isle-owned-weapons';
