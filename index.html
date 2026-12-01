@@ -24,15 +24,15 @@
     .message.show{opacity:1}
     .overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#06384a55,#042d3d9c);padding:18px;transition:opacity .25s,visibility .25s}
     .overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
-    .intro-screen{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:clamp(16px,4vw,42px);background:radial-gradient(ellipse at 50% 45%,#135d6beF,#052c42f5 76%);transition:opacity .25s,visibility .25s}
+    .intro-screen{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:clamp(16px,4vw,42px);background-color:#083d50;background-image:linear-gradient(90deg,#0b4d5a 50%,transparent 50%),linear-gradient(#0b4d5a 50%,transparent 50%),radial-gradient(circle at 50% 62%,#187183 0 12%,#0b5968 12% 23%,transparent 23%);background-size:32px 32px,32px 32px,100% 100%;image-rendering:pixelated;box-shadow:inset 0 0 0 8px #062e40,inset 0 0 0 12px #d8bd72;transition:opacity .25s,visibility .25s}
     .intro-screen.hidden{opacity:0;visibility:hidden;pointer-events:none}
-    .intro-content{width:min(900px,100%);text-align:center}
-    .intro-kicker{margin:0 0 8px;color:#b8e3d2;font-size:clamp(10px,1.8vw,13px);font-weight:800;letter-spacing:.24em;text-transform:uppercase}
-    .intro-content h2{margin:0;color:#ffe4a1;font-size:clamp(30px,6vw,58px);line-height:1;text-shadow:0 5px 20px #001c2b}
-    .intro-scene{display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;gap:clamp(8px,3vw,30px);margin:clamp(20px,5vh,42px) auto 18px;max-width:760px}
-    .intro-creatures{display:flex;justify-content:center;align-items:center;gap:clamp(2px,1vw,12px);filter:drop-shadow(0 10px 8px #001b29aa);white-space:nowrap}
-    .intro-crabs{font-size:clamp(34px,7vw,68px)}.intro-dragon{font-size:clamp(84px,17vw,160px);line-height:.9;animation:intro-float 2.8s ease-in-out infinite}.intro-lobsters{font-size:clamp(34px,7vw,68px)}
-    @keyframes intro-float{50%{transform:translateY(-9px) rotate(-2deg)}}
+    .intro-content{width:min(900px,100%);text-align:center;padding:18px 20px;background:#073949cc;border:4px solid #ffdc8a;box-shadow:8px 8px 0 #031f2d,12px 12px 0 #b15f45}
+    .intro-kicker{margin:0 0 10px;color:#aee3cd;font-family:"Courier New",monospace;font-size:clamp(10px,1.8vw,13px);font-weight:900;letter-spacing:.18em;text-transform:uppercase;text-shadow:2px 2px 0 #032434}
+    .intro-content h2{margin:0;color:#ffe4a1;font-family:"Courier New",monospace;font-size:clamp(30px,6vw,58px);line-height:1;text-transform:uppercase;letter-spacing:-.06em;text-shadow:4px 0 #b15f45,0 4px #032434,4px 4px #032434}
+    .intro-scene{display:grid;grid-template-columns:1fr 1.35fr 1fr;align-items:center;gap:clamp(8px,3vw,30px);margin:clamp(20px,5vh,42px) auto 18px;max-width:760px;padding:10px 0;border-top:4px dashed #8fbfa8;border-bottom:4px dashed #8fbfa8}
+    .intro-creatures{display:flex;justify-content:center;align-items:center;gap:clamp(2px,1vw,12px);filter:drop-shadow(4px 5px 0 #032434);white-space:nowrap;image-rendering:pixelated}
+    .intro-crabs{font-size:clamp(34px,7vw,68px)}.intro-dragon{font-size:clamp(84px,17vw,160px);line-height:.9;animation:intro-pixel-step 1.2s steps(2,end) infinite}.intro-lobsters{font-size:clamp(34px,7vw,68px)}
+    @keyframes intro-pixel-step{50%{transform:translateY(-8px)}}
     .intro-continue{min-width:clamp(160px,25vw,220px);font-size:clamp(16px,2.4vw,21px);padding:16px 28px}
     .intro-hint{margin:17px auto 0;color:#d4e9d8;font-size:clamp(11px,1.8vw,14px);line-height:1.5}
     @media(max-width:600px){.intro-scene{grid-template-columns:1fr 1fr;grid-template-areas:"dragon dragon" "crabs lobsters" "continue continue";row-gap:14px;margin:17px auto}.intro-dragon{grid-area:dragon;font-size:clamp(90px,27vw,140px)}.intro-crabs{grid-area:crabs}.intro-lobsters{grid-area:lobsters}.intro-continue{grid-area:continue;justify-self:center}}
